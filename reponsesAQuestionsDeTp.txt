@@ -1,0 +1,77 @@
+
+QSt1:
+ a.Pourquoi nodemon est-il installé avec l’option --save-dev alors qu’express ne l’est pas ?
+Reponse: car on veut la bibliotheque nodemon pour la partie developement seulement pas en production, 
+alors que on doit avoir express toujours soit pour developement ou production
+
+ b. Quel est le rôle de l'entrée reset-data et quelle est la fonction de la commande qui lui est associée ?
+l'entree reset-data c'est pour recuperer les donnees initiales , comme une rollback dans une base de donnee,
+la commande "node -e \"require('fs').cpSync('data/tasks.seed.json','data/tasks.json')\"" nous permet de recuperer l'etat initale de notre base de donnees en memoire
+alors que task.seed.json represente les donnees qui vont pas etre change (Bd initale), et task.json (notre Bd en memoire que on peut modifier,supprimer,ajouter..)
+
+
+Question 2 :
+a. à quoi sert le script « index.js »
+Reponse:
+    pour exporter l'objet de configuration qui contient les informations necessaire dans le projet
+
+b. Que se passerait-il si le chemin était écrit en relatif ('data/tasks.json') et que le serveur était lancé depuis
+un autre dossier que la racine du projet ?
+Reponse:
+    la chemin sera non trouvable pour les autres dossiers, pour ca on a construit le chemin relative a la racine "taskManager/"
+
+Question 3 :
+a. expliquer comment ajouter, de manière structurée et professionnelle, les routes d’une autre ressource telle
+que « utilisateurs » ?
+
+    Reponse:
+            il faut ajouter le model pour l'utilisateur(user.model.js) qui doit communiquer
+ avec base de donnees , aussi on ajoute user.service.js qui doit communiquer avec le model ,
+ controller doit communiquer avec le user.service.js.
+ apres on doit creer les routes pour l'utilisateur (user.routes.js), ces routes doit etre encapsule dans le routes/index.js qui represente tous les routes.
+ enfin, on ajoutes les routes dans notre app.js pour lancer le serveur avec notre routes.
+
+b. pourquoi donc utilise-t-on deux scripts dans les routes en expliquant le rôle de chacun ?
+
+    Reponse:
+            on utilse le premier script "entity".routes.js (par exemple task.routes.js ) qui doit definir les routes relative a cette entite,
+            alors que dans le deuxieme script routes/index.js qui doit definir les routes de toute l'application.
+
+Question 4 :
+a. Quelle est la responsabilité de chaque couche dans cette première route ?
+    Reponse:
+        pour l'url: http://localhost:3000/api/v1/tasks
+                "http": c'est protocole de communication
+                "localhost": c'est le serveur(127.0.0.1)
+                "3000" : c'est le port (point d'entree dans le serveur pour TaskManager)
+                "/api/v1/": c'est la versionnage d'api (version 1 pour nous)
+                "/tasks" : c'est la ressource tasks
+
+b. Pourquoi le controller n’appelle-t-il pas directement fs ?
+    Reponse:
+            pour la seperation des responsabilités entre les different components , 
+            ce qui est fait a l'aide du modele MVC.
+
+
+Question 5 : La route /tasks/999 renvoie bien 404, mais le corps de la réponse est une page HTML :
+pourquoi ? (la correction sera apportée en partie 4). Pourquoi /tasks/abc renvoie-t-il aussi 404 ? Que vaut
+Number('abc') ?
+    Reponse: 
+        car la reponse doit etre envoyer comme une object json afin d'etre stringify, 
+        alors que dans notre cas il est envoye comme une error qui envoi HTML
+        Number('abc) retourne NaN
+
+Question 6 : La requête GET /tasks?status=inconnu renvoie le code 200 avec une liste vide. Ce
+comportement vous semble-t-il satisfaisant ? Quel code et quel message serait préférable ?
+
+    Reponse: la renvoie de code 200 pour une ressource non trouve a cause d'une status incorrecte,
+     on doivent repondre avec reponse 400 badRequest ou 422 avec le message "status incorrecte"
+    pour le cas ou le status est correcte, vide [] signife que il n'y a pas des taches avec cet status
+
+Question 7 : Pourquoi la modification est-elle immédiatement visible ? Quel est l’inconvénient de relire tout
+le fichier à chaque requête quand le nombre de tâches augmente ?
+    Reponse:
+        on a utilise node monitor qui redemmare le serveur a chaque changement dans le code pour ca
+        la modification immédiatement visible,
+
+
