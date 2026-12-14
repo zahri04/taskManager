@@ -1,0 +1,49 @@
+Question 1 : Quelle erreur affiche ng serve quand TacheListe est absent de imports ? Que signifie-t-elle ?
+le composant html <app-tache-liste /> n'est pas reconnue par l'application , il faut l'ajoute toujours a imports
+
+Question 2 : Dans tache-liste.html, quel est le rôle de track t.id dans le bloc @for ? Quand la ligne @empty
+s’affiche-t-elle ?
+le role de track t.id c'est d'avoir une identifiant pour chaque ligne dans la liste pour optimiser le rendering des pages,charger juste les composant qui ont modifie
+la ligne @empty s'affiche lors la liste des taches est vide 
+
+Question 3 : Pourquoi le template écrit-il taches() avec des parenthèses ? Avec l’inspecteur (F12), relevez le
+HTML produit par [class.faite]="t.faite" pour la tâche 1 et pour la tâche 2.
+on a ecrit taches() avec parenthèses car taches c'est un signal ,alors pour l'acceder a la valeur encapsule dans ce cas c'est tableau des taches,
+
+<li _ngcontent-ng-c1734626993="" class="faite">Réviser TypeScript</li>
+<li _ngcontent-ng-c1734626993="">Créer le projet</li>
+
+Question 4 : Que fait la balise <router-outlet /> ? Pourquoi la liste s’affiche-t-elle sur /taches alors que
+<app-tache-liste /> n’apparaît plus dans app.html ?
+
+la balise <router-outlet /> permet de charger le composant dans les routes selon la route , chaque route a une composant,
+pour les taches dans /taches s'affiche car la route est est defini par le component TacheListe ,
+meme il n'exists pas dans app.html , il est charge a l'aide de router-outlet qui fait le mapping entre la route est le composant a charge.
+
+Question 5 : Saisissez http://localhost:4200/ : quelle adresse s’affiche ensuite ? Quelle ligne de
+app.routes.ts en est responsable ?
+la pages automatiquement se redirectionne vers /accueil a l'aide de cett ligne dans les routes qui fait la redirection des appels de la rachine / vers /accueil : 
+{ path: '', redirectTo: 'accueil', pathMatch: 'full' },
+
+Question 6 : Pourquoi la route ** doit-elle être déclarée en dernier ? Que se passerait-il si elle était placée en
+premier ?
+la route de ** il est declare en fin , sinon il va cache les autre routes , par example  /accueil est meme evalue a par /** car ** represente n'importe quelle route apres racine , mais l'ordre important , pour ca il est a la fin.
+c'est il etait declaree en premier  , on ne peut pas acceder a notre application , tous les routes seront caches.
+
+Question 7 : Sur la page Tâches, à quel lien du menu la classe actif est-elle ajoutée ? Quelle directive l’ajoute,
+et quelle règle de app.css la rend visible ?
+
+sur la page taches , la classe actif ajouter a cette ligne qui concerne la route /taches , <a routerLink="/taches" routerLinkActive="actif">Tâches</a>,
+directive qui fait le travail c'est routerLinkActive , puis il affiche dans l'ui a l'aide de css, avec cette ligne nav a.actif { border-bottom: 3px solid #fff; font-weight: bold; }
+
+Question 8 : Ouvrez l’onglet Réseau des outils de développement (F12) puis cliquez sur les liens du menu. Le
+navigateur recharge-t-il la page ? Quelle différence y a-t-il entre routerLink et un lien href classique ?
+lors de pagination dans le menu , aucun requete reseaux est envoye, 
+href classique fait la redirection vers autre route par une requete reseau , alors que avec routerLink aucun requte envoye
+
+Question 9 : Les trois composants des pages écrivent leur HTML dans template, directement dans le fichier
+TypeScript, alors que TacheListe utilise un fichier séparé avec templateUrl. Quelle est la différence ? Dans
+quel cas préférer l’une ou l’autre écriture ?
+
+pas de difference , c'est juste question d'organization de code, il est mieux de separer les responsabilites entre les different composant(css,ts,html),
+lorsque le code html est courte on peut l'ajouter directement dans le .ts , mais lorsqu'il composant html est grand on doit le deplacer vers le .html

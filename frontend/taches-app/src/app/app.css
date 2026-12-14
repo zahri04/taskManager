@@ -1,0 +1,16 @@
+.entete {
+background: var(--teal); color: #fff; padding: 16px 24px;
+}
+.entete h1 { margin: 0; font-size: 1.5rem; }
+.contenu {
+max-width: 720px;
+margin: 24px auto;
+padding: 0 16px;
+}
+nav a {
+color: #fff;
+text-decoration: none;
+margin-left: 16px;
+padding-bottom: 4px;
+}
+nav a.actif { border-bottom: 3px solid #fff; font-weight: bold; }

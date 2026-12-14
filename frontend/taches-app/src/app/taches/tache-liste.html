@@ -1,0 +1,8 @@
+<h2>Mes taches</h2>
+<ul class="liste" >
+@for(t of taches();track t.id){
+<li [class.faite]="t.faite" >{{t.titre}}</li>
+}@empty {
+    <li>Pas de Taches</li>
+}
+</ul>

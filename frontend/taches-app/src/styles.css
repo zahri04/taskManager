@@ -1,0 +1,16 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+--teal: #3AAFA9; --teal-fonce: #1E7F7A; --teal-clair: #E6F4F3;
+--corail: #F06A6A; --texte: #1F2937; --gris: #6B7280;
+--fond: #F3F4F6; --bord: #E5E7EB;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0;
+font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+color: var(--texte);
+background: var(--fond);
+}
+h1, h2 { margin: 0 0 12px; }
+a { color: var(--teal-fonce); }
+a:hover { color: var(--teal); }
